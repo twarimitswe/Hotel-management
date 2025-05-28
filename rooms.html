@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms - Luxury Hotel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        document.documentElement.classList.add("dark");
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                primary: "#4f46e5",
+                secondary: "#6366f1",
+                accent: "#818cf8",
+                dark: "#1f2937",
+                light: "#f3f4f6",
+              },
+            },
+          },
+        };
+      </script>
+    <style>
+        .sidebar {
+            transition: all 0.3s ease;
+        }
+        .card {
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside
+        class="sidebar w-[250px]   md:block hidden bg-white dark:bg-gray-800 shadow-lg"
+      >
+        <div class="p-6">
+          <h1 class="text-2xl  font-bold text-primary">Luxury Hotel</h1>
+        </div>
+        <hr class="mb-8 border-gray-300 dark:border-gray-600">
+        <nav class="mt-4 w-full text-gray text-xl">
+          <a
+            href="dashboard.html"
+            data-page="dashboard"
+            class="sidebar-link flex items-center w-full px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-home w-10"></i>
+            <span class="text-xl font-semibold">Dashboard</span>
+          </a>
+          <a
+            href="rooms.html"
+            data-page="rooms"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-bed w-10"></i>
+            <span class="text-xl font-semibold">Rooms</span>
+          </a>
+          <a
+            href="bookings.html"
+            data-page="bookings"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-calendar-alt w-10"></i>
+            <span class="text-xl font-semibold">Bookings</span>
+          </a>
+          <a
+            href="guests.html"
+            data-page="guests"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-users w-10"></i>
+            <span class="text-xl font-semibold">Guests</span>
+          </a>
+          <a
+            href="reports.html"
+            data-page="reports"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-chart-bar w-10"></i>
+            <span class="text-xl font-semibold">Reports</span>
+          </a>
+          <a
+            href="settings.html"
+            data-page="settings"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-cog w-10"></i>
+            <span class="text-xl font-semibold">Settings</span>
+          </a>
+        </nav>
+      </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto">
+            <!-- Top Navigation -->
+            <nav class="bg-white fixed w-[80%]  rounded-md shadow-lg  top-3 right-[28px] shadow-md dark:bg-gray-800 shadow-sm">
+                <div class="px-6 py-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <button class="text-gray-500 focus:outline-none lg:hidden" id="sidebarToggle">
+                                <i class="fas fa-bars"></i>
+                            </button>
+                            <h2 class="text-xl font-semibold text-gray-700 dark:text-gray-200">Rooms Management</h2>
+                        </div>
+                        <div class="flex items-center">
+                            <button class="flex mx-4 text-gray-600 focus:outline-none" id="themeToggle">
+                                <i class="fas fa-moon"></i>
+                            </button>
+                            <button class="px-4 py-2 bg-primary text-white rounded-md hover:bg-secondary transition">
+                                <i class="fas fa-plus mr-2"></i>Add New Room
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Rooms Content -->
+            <div class="p-6 mt-16">
+                <!-- Room Filters -->
+                <div class="mb-5 flex flex-wrap gap-4">
+                    <select class="form-select  border-1 dark:border-gray-600 dark:bg-[#1f2937] dark:text-gray-300 w-32 p-2 sm:w-64 rounded-md pl-10 pr-4 outline-none font-[8px]">
+                        <option value="">All Room Types</option>
+                        <option value="standard">Standard</option>
+                        <option value="deluxe">Deluxe</option>
+                        <option value="suite">Suite</option>
+                    </select>
+                    <select class="form-select  border-1 dark:border-gray-600 dark:bg-[#1f2937] dark:text-gray-300 w-32 p-2 sm:w-64 rounded-md pl-10 pr-4 outline-none font-[8px]">
+                        <option value="">All Status</option>
+                        <option value="available">Available</option>
+                        <option value="occupied">Occupied</option>
+                        <option value="maintenance">Maintenance</option>
+                    </select>
+                    <div
+                  class="relative border-2  rounded-md dark:border-gray-600 border-gray-300 mx-4 lg:mx-0 "
+                >
+                  <span
+                    class="absolute inset-y-0 left-0 pl-3 flex items-center"
+                  >
+                    <i class="fas fa-search text-gray-500"></i>
+                  </span>
+                  <input
+                    class="form-input border-1 dark:border-gray-600 dark:bg-[#1f2937] dark:text-gray-300 w-32 p-2 sm:w-64 rounded-md pl-10 pr-4 outline-none font-[8px] "
+                    type="text"
+                    placeholder="Search"
+                    id="searchInput"
+                  />
+                </div>
+                </div>
+
+                <!-- Rooms Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Room Card 1 -->
+                    <div class="card bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                             alt="Deluxe Room" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-200">Deluxe Room</h3>
+                                <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                                    Available
+                                </span>
+                            </div>
+                            <p class="text-gray-500 dark:text-gray-400 mb-4">Spacious room with city view and modern amenities</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-lg font-semibold text-primary">$200/night</span>
+                                <button class="px-3 py-1 bg-primary text-white rounded-md hover:bg-secondary transition">
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room Card 2 -->
+                    <div class="card bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                             alt="Suite Room" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-200">Executive Suite</h3>
+                                <span class="px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">
+                                    Occupied
+                                </span>
+                            </div>
+                            <p class="text-gray-500 dark:text-gray-400 mb-4">Luxurious suite with separate living area</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-lg font-semibold text-primary">$350/night</span>
+                                <button class="px-3 py-1 bg-gray-300 text-gray-600 rounded-md cursor-not-allowed">
+                                    Booked
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room Card 3 -->
+                    <div class="card bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                             alt="Standard Room" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-200">Standard Room</h3>
+                                <span class="px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                    Maintenance
+                                </span>
+                            </div>
+                            <p class="text-gray-500 dark:text-gray-400 mb-4">Comfortable room with essential amenities</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-lg font-semibold text-primary">$150/night</span>
+                                <button class="px-3 py-1 bg-gray-300 text-gray-600 rounded-md cursor-not-allowed">
+                                    Unavailable
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          const sidebarToggle = document.querySelector("#sidebarToggle");
+          const sidebar = document.querySelector(".sidebar");
+          const sidebarLinks = document.querySelectorAll(".sidebar-link");
+  
+          // Toggle sidebar visibility on small screens
+          if (sidebarToggle) {
+            sidebarToggle.addEventListener("click", function () {
+              sidebar.classList.toggle("hidden");
+            });
+          }
+  
+          // Highlight active sidebar link based on current page or localStorage
+          const currentPage = window.location.pathname.split("/").pop();
+          const savedPage = localStorage.getItem("activePage");
+  
+          sidebarLinks.forEach((link) => {
+            const page = link.getAttribute("data-page") + ".html";
+  
+            if (
+              page === currentPage ||
+              savedPage === link.getAttribute("data-page")
+            ) {
+              link.classList.add("bg-gray-100", "dark:bg-gray-700");
+            }
+  
+            // Save clicked page to localStorage
+            link.addEventListener("click", function () {
+              localStorage.setItem("activePage", this.getAttribute("data-page"));
+            });
+          });
+  
+          // User menu toggle
+          const userMenuButton = document.getElementById("userMenuButton");
+          const userMenu = document.getElementById("userMenu");
+          userMenuButton?.addEventListener("click", function () {
+            userMenu.classList.toggle("hidden");
+          });
+  
+          // Theme toggle
+          const themeToggle = document.getElementById("themeToggle");
+          themeToggle?.addEventListener("click", function () {
+            document.documentElement.classList.toggle("dark");
+          });
+        });
+      </script>
+</body>
+</html> 

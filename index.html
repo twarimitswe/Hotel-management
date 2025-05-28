@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxury Hotel Management</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #e74c3c;
+      }
+
+      [data-theme="dark"] {
+        --bg-color:  #1f2937;
+        --text-color: #f3f4f6;
+        --card-bg: #1f2947;
+      }
+
+      [data-theme="light"] {
+        --bg-color: #f3f4f6;
+        --text-color: #1f2937;
+        --card-bg: #f8f9fa;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        transition: all 0.3s ease;
+      }
+
+      .hero-section {
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url("https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80");
+        background-size: cover;
+        background-position: center;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+      }
+
+      .room-card {
+        background: var(--card-bg);
+        border-radius: 15px;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+      }
+
+      .room-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .mirror-effect {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .mirror-effect::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          to bottom right,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.1) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        transform: rotate(30deg);
+        transition: all 0.3s ease;
+      }
+
+      .room-card:hover .mirror-effect::after {
+        transform: rotate(30deg) translate(50%, 50%);
+      }
+      .navbar {
+        backdrop-filter: blur(10px);
+        background-color: rgba(0, 0, 0, 0.2); /* semi-transparent black */
+      }
+    </style>
+  </head>
+  <body data-theme="light">
+    <!-- Navigation -->
+    <nav
+      class="navbar mt-3 mx-3 shadow-sm rounded-3 py-3 navbar-expand-lg navbar-dark bg-blur fixed-top"
+    >
+      <div class="container">
+        <div class="">
+          <a class="navbar-brand fw-bold fs-2" href="#">Luxury Hotel</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto fw-light fs-5">
+            <li class="nav-item">
+              <a class="nav-link" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#rooms">Rooms</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#amenities">Amenities</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+          <div class="d-flex">
+            <button class="btn btn-outline-light me-2" id="themeToggle">
+              <i class="fas fa-moon"></i>
+            </button>
+            <a href="login.html" class="btn btn-outline-light me-2 fw-semibold">Login</a>
+            <a href="signup.html" class="btn btn-primary fw-semibold">Sign Up</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8">
+            <h1 class="display-3 fw-bold mb-4">Welcome to Luxury Living</h1>
+            <p class="lead mb-4 fw-semibold">
+              Experience unparalleled comfort and elegance in our world-class
+              hotel.
+            </p>
+            <a href="#rooms" class="btn btn-primary btn-lg fw-semibold">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-5 fw-semibold">Our Rooms</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+              <div class="room-card shadow rounded-4 overflow-hidden">
+                <div class="mirror-effect ">
+                  <img
+                    src="https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    class="card-img-top"
+                    alt="Deluxe Room"
+                  />
+                </div>
+                <div class="card-body p-4">
+                  <h5 class="card-title ">Deluxe Room</h5>
+                  <p class="card-text">
+                    Spacious room with modern amenities and city view.
+                  </p>
+                  <p class="text-primary fw-bold">$200/night</p>
+                  <a href="#" class="btn btn-primary">Book Now</a>
+                </div>
+              </div>
+            </div>
+          
+            <div class="col-md-4">
+              <div class="room-card shadow rounded-4 overflow-hidden">
+                <div class="mirror-effect">
+                  <img
+                    src="https://images.unsplash.com/photo-1591088398332-8a7791972843?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    class="card-img-top"
+                    alt="Suite"
+                  />
+                </div>
+                <div class="card-body p-4">
+                  <h5 class="card-title">Executive Suite</h5>
+                  <p class="card-text">
+                    Luxurious suite with separate living area and ocean view.
+                  </p>
+                  <p class="text-primary fw-bold">$350/night</p>
+                  <a href="#" class="btn btn-primary">Book Now</a>
+                </div>
+              </div>
+            </div>
+          
+            <div class="col-md-4">
+              <div class="room-card shadow rounded-4 overflow-hidden">
+                <div class="mirror-effect">
+                  <img
+                    src="https://images.unsplash.com/photo-1590490359683-658d3d23f972?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    class="card-img-top"
+                    alt="Presidential Suite"
+                  />
+                </div>
+                <div class="card-body p-4">
+                  <h5 class="card-title">Presidential Suite</h5>
+                  <p class="card-text">
+                    Ultimate luxury with private terrace and butler service.
+                  </p>
+                  <p class="text-primary fw-bold">$500/night</p>
+                  <a href="#" class="btn btn-primary">Book Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+      </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities" class="py-5 ">
+      <div class="container">
+        <h2 class="text-center mb-5 fw-semibold">Hotel Amenities</h2>
+        <div class="row g-4">
+          <div class="col-md-3">
+            <div class="text-center">
+              <i class="fas fa-swimming-pool fa-3x mb-3 text-primary"></i>
+              <h4>Swimming Pool</h4>
+              <p>Infinity pool with ocean view</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="text-center">
+              <i class="fas fa-spa fa-3x mb-3 text-primary"></i>
+              <h4>Spa & Wellness</h4>
+              <p>Full-service spa treatments</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="text-center">
+              <i class="fas fa-utensils fa-3x mb-3 text-primary"></i>
+              <h4>Fine Dining</h4>
+              <p>Multiple restaurants & bars</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="text-center">
+              <i class="fas fa-dumbbell fa-3x mb-3 text-primary"></i>
+              <h4>Fitness Center</h4>
+              <p>24/7 state-of-the-art gym</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-4">
+            <h4>Luxury Hotel</h4>
+            <p>
+              Experience the perfect blend of luxury, comfort, and exceptional
+              service.
+            </p>
+            <div class="social-links">
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="text-white"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-4 mb-4">
+            <h5>Quick Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="#" class="text-white">Home</a></li>
+              <li><a href="#rooms" class="text-white">Rooms</a></li>
+              <li><a href="#amenities" class="text-white">Amenities</a></li>
+              <li><a href="#contact" class="text-white">Contact</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-4 mb-4">
+            <h5>Contact Info</h5>
+            <ul class="list-unstyled">
+              <li>
+                <i class="fas fa-map-marker-alt me-2"></i> 123 Luxury Street,
+                City
+              </li>
+              <li><i class="fas fa-phone me-2"></i> +1 234 567 890</li>
+              <li><i class="fas fa-envelope me-2"></i> info@luxuryhotel.com</li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-4">
+            <h5>Newsletter</h5>
+            <form>
+              <div class="input-group mb-3">
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="Enter your email"
+                />
+                <button class="btn btn-primary" type="submit">Subscribe</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <hr />
+        <div class="text-center">
+          <p class="mb-0">&copy; 2024 Luxury Hotel. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Theme toggling
+      const themeToggle = document.getElementById("themeToggle");
+      const body = document.body;
+
+      themeToggle.addEventListener("click", () => {
+        const currentTheme = body.getAttribute("data-theme");
+        const newTheme = currentTheme === "light" ? "dark" : "light";
+        body.setAttribute("data-theme", newTheme);
+
+        // Update icon
+        const icon = themeToggle.querySelector("i");
+        icon.className = newTheme === "light" ? "fas fa-moon" : "fas fa-sun";
+      });
+    </script>
+  </body>
+</html>

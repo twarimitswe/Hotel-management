@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings - Luxury Hotel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+         document.documentElement.classList.add("dark");
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4f46e5',
+                        secondary: '#6366f1',
+                        accent: '#818cf8',
+                        dark: '#1f2937',
+                        light: '#f3f4f6'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .sidebar {
+            transition: all 0.3s ease;
+        }
+        .card {
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside
+        class="sidebar w-[250px]   md:block hidden bg-white dark:bg-gray-800 shadow-lg"
+      >
+        <div class="p-6">
+          <h1 class="text-2xl  font-bold text-primary">Luxury Hotel</h1>
+        </div>
+        <hr class="mb-8 border-gray-300 dark:border-gray-600">
+        <nav class="mt-4 w-full text-gray text-xl">
+          <a
+            href="dashboard.html"
+            data-page="dashboard"
+            class="sidebar-link flex items-center w-full px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-home w-10"></i>
+            <span class="text-xl font-semibold">Dashboard</span>
+          </a>
+          <a
+            href="rooms.html"
+            data-page="rooms"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-bed w-10"></i>
+            <span class="text-xl font-semibold">Rooms</span>
+          </a>
+          <a
+            href="bookings.html"
+            data-page="bookings"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-calendar-alt w-10"></i>
+            <span class="text-xl font-semibold">Bookings</span>
+          </a>
+          <a
+            href="guests.html"
+            data-page="guests"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-users w-10"></i>
+            <span class="text-xl font-semibold">Guests</span>
+          </a>
+          <a
+            href="reports.html"
+            data-page="reports"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-chart-bar w-10"></i>
+            <span class="text-xl font-semibold">Reports</span>
+          </a>
+          <a
+            href="settings.html"
+            data-page="settings"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-cog w-10"></i>
+            <span class="text-xl font-semibold">Settings</span>
+          </a>
+        </nav>
+      </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto">
+            <!-- Top Navigation -->
+            <nav class="bg-white fixed w-[80.2%]  rounded-md shadow-lg  top-3 right-[25px] shadow-md dark:bg-gray-800 shadow-sm">
+                <div class="px-6 py-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <button class="text-gray-500 focus:outline-none lg:hidden" id="sidebarToggle">
+                                <i class="fas fa-bars"></i>
+                            </button>
+                            <h2 class="text-xl font-semibold text-gray-700 dark:text-gray-200">Bookings Management</h2>
+                        </div>
+                        <div class="flex items-center">
+                            <button class="flex mx-4 text-gray-600 focus:outline-none" id="themeToggle">
+                                <i class="fas fa-moon"></i>
+                            </button>
+                            <button class="px-4 py-2 bg-primary text-white rounded-md hover:bg-secondary transition">
+                                <i class="fas fa-plus mr-2"></i>New Booking
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Bookings Content -->
+            <div class="p-6 mt-16">
+                <!-- Booking Filters -->
+                <div class="mb-6 flex flex-wrap gap-4">
+                    <select class="form-select  border-1 dark:border-gray-600 dark:bg-[#1f2937] dark:text-gray-300 w-32 p-2 sm:w-64 rounded-md pl-10 pr-4 outline-none font-[8px]">
+                        <option value="">All Status</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="pending">Pending</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <input type="date" class="form-input border-1 dark:border-gray-600 dark:bg-[#1f2937] dark:text-gray-300 w-32 p-2 sm:w-64 rounded-md pl-10 pr-4 outline-none font-[8px] ">
+                    <div
+                    class="relative border-2  rounded-md dark:border-gray-600 border-gray-300 mx-4 lg:mx-0 "
+                  >
+                    <span
+                      class="absolute inset-y-0 left-0 pl-3 flex items-center"
+                    >
+                      <i class="fas fa-search text-gray-500"></i>
+                    </span>
+                    <input
+                      class="form-input border-1 dark:border-gray-600 dark:bg-[#1f2937] dark:text-gray-300 w-32 p-2 sm:w-64 rounded-md pl-10 pr-4 outline-none font-[8px] "
+                      type="text"
+                      placeholder="Search bookings"
+                      id="searchInput"
+                    />
+                  </div>
+                </div>
+
+                <!-- Bookings Table -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50 dark:bg-gray-700">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Guest</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Room</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Check In</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Check Out</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <img class="h-8 w-8 rounded-full" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="">
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900 dark:text-gray-200">Sarah Johnson</div>
+                                                <div class="text-sm text-gray-500 dark:text-gray-400">sarah@example.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900 dark:text-gray-200">Deluxe Room</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900 dark:text-gray-200">2024-02-20</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900 dark:text-gray-200">2024-02-25</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                            Confirmed
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <button class="text-primary hover:text-secondary mr-3">Edit</button>
+                                        <button class="text-red-600 hover:text-red-800">Cancel</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <img class="h-8 w-8 rounded-full" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="">
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900 dark:text-gray-200">John Smith</div>
+                                                <div class="text-sm text-gray-500 dark:text-gray-400">john@example.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900 dark:text-gray-200">Executive Suite</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900 dark:text-gray-200">2024-02-22</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900 dark:text-gray-200">2024-02-24</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                            Pending
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <button class="text-primary hover:text-secondary mr-3">Edit</button>
+                                        <button class="text-red-600 hover:text-red-800">Cancel</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          const sidebarToggle = document.querySelector("#sidebarToggle");
+          const sidebar = document.querySelector(".sidebar");
+          const sidebarLinks = document.querySelectorAll(".sidebar-link");
+  
+          // Toggle sidebar visibility on small screens
+          if (sidebarToggle) {
+            sidebarToggle.addEventListener("click", function () {
+              sidebar.classList.toggle("hidden");
+            });
+          }
+  
+          // Highlight active sidebar link based on current page or localStorage
+          const currentPage = window.location.pathname.split("/").pop();
+          const savedPage = localStorage.getItem("activePage");
+  
+          sidebarLinks.forEach((link) => {
+            const page = link.getAttribute("data-page") + ".html";
+  
+            if (
+              page === currentPage ||
+              savedPage === link.getAttribute("data-page")
+            ) {
+              link.classList.add("bg-gray-100", "dark:bg-gray-700");
+            }
+  
+            // Save clicked page to localStorage
+            link.addEventListener("click", function () {
+              localStorage.setItem("activePage", this.getAttribute("data-page"));
+            });
+          });
+  
+          // User menu toggle
+          const userMenuButton = document.getElementById("userMenuButton");
+          const userMenu = document.getElementById("userMenu");
+          userMenuButton?.addEventListener("click", function () {
+            userMenu.classList.toggle("hidden");
+          });
+  
+          // Theme toggle
+          const themeToggle = document.getElementById("themeToggle");
+          themeToggle?.addEventListener("click", function () {
+            document.documentElement.classList.toggle("dark");
+          });
+        });
+      </script>
+</body>
+</html> 

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard - Luxury Hotel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <script>
+      document.documentElement.classList.add("dark");
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#4f46e5",
+              secondary: "#6366f1",
+              accent: "#818cf8",
+              dark: "#1f2937",
+              light: "#f3f4f6",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .sidebar {
+        transition: all 0.3s ease;
+      }
+      .card {
+        transition: transform 0.3s ease;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 dark:bg-gray-900">
+    <div class="flex gap-1 w-full h-screen">
+      <!-- Sidebaclr -->
+      <aside
+        class="sidebar w-[250px]   md:block hidden bg-white dark:bg-gray-800 shadow-lg"
+      >
+        <div class="p-6">
+          <h1 class="text-2xl  font-bold text-primary">Luxury Hotel</h1>
+        </div>
+        <hr class="mb-8 border-gray-300 dark:border-gray-600">
+        <nav class="mt-4 w-full text-gray text-xl">
+          <a
+            href="dashboard.html"
+            data-page="dashboard"
+            class="sidebar-link flex items-center w-full px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-home w-10"></i>
+            <span class="text-xl font-semibold">Dashboard</span>
+          </a>
+          <a
+            href="rooms.html"
+            data-page="rooms"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-bed w-10"></i>
+            <span class="text-xl font-semibold">Rooms</span>
+          </a>
+          <a
+            href="bookings.html"
+            data-page="bookings"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-calendar-alt w-10"></i>
+            <span class="text-xl font-semibold">Bookings</span>
+          </a>
+          <a
+            href="guests.html"
+            data-page="guests"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-users w-10"></i>
+            <span class="text-xl font-semibold">Guests</span>
+          </a>
+          <a
+            href="reports.html"
+            data-page="reports"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-chart-bar w-10"></i>
+            <span class="text-xl font-semibold">Reports</span>
+          </a>
+          <a
+            href="settings.html"
+            data-page="settings"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-cog w-10"></i>
+            <span class="text-xl font-semibold">Settings</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 justify-center  overflow-x-hidden overflow-y-auto">
+        <!-- Top Navigation -->
+        <nav class="bg-white w-[79%] shadow-md fixed top-0 right-[42px]  rounded-xl mt-2 mx-auto dark:bg-gray-800 shadow-sm">
+          <div class="px-6 py-3">
+            <div class="flex items-center justify-between">
+              <div class="flex gap-4 items-center">
+                <button
+                  class="text-gray-500 dark:text-white focus:outline-none lg:hidden text-2xl"
+                  id="sidebarToggle"
+                >
+                  <i class="fas fa-bars"></i>
+                </button>
+                <div
+                  class="relative border-2  rounded-md dark:border-gray-600 border-gray-300 mx-4 lg:mx-0 w-full"
+                >
+                  <span
+                    class="absolute inset-y-0 left-0 pl-3 flex items-center"
+                  >
+                    <i class="fas fa-search text-gray-500"></i>
+                  </span>
+                  <input
+                    class="form-input border-1 dark:border-gray-600 dark:bg-[#1f2937] dark:text-gray-300 w-32 p-2 sm:w-64 rounded-md pl-10 pr-4 outline-none font-[8px] "
+                    type="text"
+                    placeholder="Search"
+                    id="searchInput"
+                  />
+                </div>
+              </div>
+              <div class="flex items-center">
+                <button
+                  class="flex mx-4 text-gray-600 focus:outline-none"
+                  id="themeToggle"
+                >
+                  <i class="fas fa-moon"></i>
+                </button>
+                <div class="relative">
+                  <button
+                    class="flex items-center text-gray-500 focus:outline-none"
+                    id="userMenuButton"
+                  >
+                    <img
+                      class="h-8 w-8 rounded-full object-cover"
+                      src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                      alt="User avatar"
+                    />
+                    <span class="mx-2">John Doe</span>
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                  <!-- User Dropdown Menu -->
+                  <div
+                    class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 hidden"
+                    id="userMenu"
+                  >
+                    <a
+                      href="#"
+                      class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                      >Profile</a
+                    >
+                    <a
+                      href="#"
+                      class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                      >Settings</a
+                    >
+                    <a
+                      href="#"
+                      class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                      >Sign out</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Dashboard Content -->
+        <div class="p-6 mt-16">
+          <!-- Add New Data Form -->
+          <div class="mb-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+            <h2 class="text-xl font-semibold mb-4 dark:text-white">
+              Add New Data
+            </h2>
+            <form id="addDataForm" class="space-y-4">
+              <div class="grid sm:grid-cols-2 grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                  <label
+                    class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                    >Name</label
+                  >
+                  <input
+                    type="text"
+                    class="form-input border sm:w-full w-full dark:text-gray-300 dark:bg-[#1f2937] w-32 py-2 rounded-md pl-10 pr-4 outline-none font-[8px] border-gray-300 dark:border-gray-600"
+                    required
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    class="form-input border sm:w-full w-full dark:text-white dark:border-gray-600 dark:bg-[#1f2937] w-32 p-2 sm:w-64 rounded-md pl-10 pr-4 outline-none font-[8px] border-gray-300"
+                    required
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                    >Phone</label
+                  >
+                  <input
+                    type="tel"
+                    class="form-input dark:border-gray-600 border sm:w-full w-full dark:text-white dark:bg-[#1f2937] w-32 p-2 sm:w-64 rounded-md pl-10 pr-4 outline-none font-[8px] border-gray-300"
+                    required
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                    >Status</label
+                  >
+                  <select
+                    class="form-input dark:border-gray-600 border dark:text-white sm:w-full w-full dark:bg-[#1f2937] w-32 p-2 sm:w-64 rounded-md pl-10 pr-4 outline-none font-[8px] border-gray-300"
+                    required
+                  >
+                    <option value="">Select Status</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                    <option value="pending">Pending</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <button
+                  type="submit"
+                  class="px-4 py-2 bg-primary text-white rounded-md hover:bg-secondary transition"
+                >
+                  Add Data
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Stats Cards -->
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6"
+          >
+            <div
+              class="card bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6"
+            >
+              <div class="flex items-center">
+                <div class="p-3 rounded-full bg-primary bg-opacity-10">
+                  <i class="fas fa-bed text-primary w-7 h-7 text-2xl"></i>
+                </div>
+                <div class="ml-4">
+                  <p class="text-gray-500 dark:text-gray-400">Total Rooms</p>
+                  <p
+                    class="text-2xl font-semibold text-gray-700 dark:text-gray-200"
+                  >
+                    120
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div
+              class="card bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6"
+            >
+              <div class="flex items-center">
+                <div class="p-3 rounded-full bg-green-500 bg-opacity-10">
+                  <i class="fas justify-center text-center fa-check-circle w-7 h-7 text-green-500 text-2xl"></i>
+                </div>
+                <div class="ml-4">
+                  <p class="text-gray-500 dark:text-gray-400">
+                    Available Rooms
+                  </p>
+                  <p
+                    class="text-2xl font-semibold text-gray-700 dark:text-gray-200"
+                  >
+                    45
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div
+              class="card bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6"
+            >
+              <div class="flex items-center">
+                <div class="p-3 rounded-full bg-yellow-500 bg-opacity-10">
+                  <i class="fas justify-center text-center w-7 h-7 fa-users text-yellow-500 text-2xl"></i>
+                </div>
+                <div class="ml-4">
+                  <p class="text-gray-500 dark:text-gray-400">Total Guests</p>
+                  <p
+                    class="text-2xl font-semibold text-gray-700 dark:text-gray-200"
+                  >
+                    75
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div
+              class="card bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6"
+            >
+              <div class="flex items-center">
+                <div class="p-3 rounded-full justify-center bg-red-500 bg-opacity-10">
+                  <i class="fas w-7 h-7 justify-center text-center items-center fa-dollar-sign text-red-500 text-2xl"></i>
+                </div>
+                <div class="ml-4">
+                  <p class="text-gray-500 dark:text-gray-400">Revenue</p>
+                  <p
+                    class="text-2xl font-semibold text-gray-700 dark:text-gray-200"
+                  >
+                    $12,500
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Bookings -->
+          <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+            <div class="p-6">
+              <h2
+                class="text-lg font-semibold text-gray-700 dark:text-gray-200"
+              >
+                Recent Bookings
+              </h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead class="bg-gray-50 dark:bg-gray-700">
+                  <tr>
+                    <th
+                      class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider"
+                    >
+                      Guest
+                    </th>
+                    <th
+                      class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider"
+                    >
+                      Room
+                    </th>
+                    <th
+                      class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider"
+                    >
+                      Check-in
+                    </th>
+                    <th
+                      class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider"
+                    >
+                      Check-out
+                    </th>
+                    <th
+                      class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider"
+                    >
+                      Status
+                    </th>
+                  </tr>
+                </thead>
+                <tbody
+                  class="divide-y divide-gray-200 dark:text-white dark:divide-gray-700"
+                >
+                  <tr>
+                    <td class="px-6 py-4 whitespace-nowrap">Alice Johnson</td>
+                    <td class="px-6 py-4 whitespace-nowrap">101</td>
+                    <td class="px-6 py-4 whitespace-nowrap">2025-06-01</td>
+                    <td class="px-6 py-4 whitespace-nowrap">2025-06-07</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span
+                        class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800"
+                        >Confirmed</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-6 py-4 whitespace-nowrap">Bob Smith</td>
+                    <td class="px-6 py-4 whitespace-nowrap">202</td>
+                    <td class="px-6 py-4 whitespace-nowrap">2025-06-10</td>
+                    <td class="px-6 py-4 whitespace-nowrap">2025-06-15</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span
+                        class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800"
+                        >Pending</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-6 py-4 whitespace-nowrap">Charlie Davis</td>
+                    <td class="px-6 py-4 whitespace-nowrap">303</td>
+                    <td class="px-6 py-4 whitespace-nowrap">2025-06-05</td>
+                    <td class="px-6 py-4 whitespace-nowrap">2025-06-10</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span
+                        class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800"
+                        >Cancelled</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- JavaScript for sidebar toggle, user menu and active link highlight -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const sidebarToggle = document.querySelector("#sidebarToggle");
+        const sidebar = document.querySelector(".sidebar");
+        const sidebarLinks = document.querySelectorAll(".sidebar-link");
+
+        // Toggle sidebar visibility on small screens
+        if (sidebarToggle) {
+          sidebarToggle.addEventListener("click", function () {
+            sidebar.classList.toggle("hidden");
+          });
+        }
+
+        // Highlight active sidebar link based on current page or localStorage
+        const currentPage = window.location.pathname.split("/").pop();
+        const savedPage = localStorage.getItem("activePage");
+
+        sidebarLinks.forEach((link) => {
+          const page = link.getAttribute("data-page") + ".html";
+
+          if (
+            page === currentPage ||
+            savedPage === link.getAttribute("data-page")
+          ) {
+            link.classList.add("bg-gray-100", "dark:bg-gray-700");
+          }
+
+          // Save clicked page to localStorage
+          link.addEventListener("click", function () {
+            localStorage.setItem("activePage", this.getAttribute("data-page"));
+          });
+        });
+
+        // User menu toggle
+        const userMenuButton = document.getElementById("userMenuButton");
+        const userMenu = document.getElementById("userMenu");
+        userMenuButton?.addEventListener("click", function () {
+          userMenu.classList.toggle("hidden");
+        });
+
+        // Theme toggle
+        const themeToggle = document.getElementById("themeToggle");
+        themeToggle?.addEventListener("click", function () {
+          document.documentElement.classList.toggle("dark");
+        });
+      });
+    </script>
+  </body>
+</html>

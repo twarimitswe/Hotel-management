@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Luxury Hotel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.documentElement.classList.add("dark");
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4f46e5',
+                        secondary: '#6366f1',
+                        accent: '#818cf8',
+                        dark: '#1f2937',
+                        light: '#f3f4f6'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .sidebar {
+            transition: all 0.3s ease;
+        }
+        .card {
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside
+        class="sidebar w-[250px]   md:block hidden bg-white dark:bg-gray-800 shadow-lg"
+      >
+        <div class="p-6">
+          <h1 class="text-2xl  font-bold text-primary">Luxury Hotel</h1>
+        </div>
+        <hr class="mb-8 border-gray-300 dark:border-gray-600">
+        <nav class="mt-4 w-full text-gray text-xl">
+          <a
+            href="dashboard.html"
+            data-page="dashboard"
+            class="sidebar-link flex items-center w-full px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-home w-10"></i>
+            <span class="text-xl font-semibold">Dashboard</span>
+          </a>
+          <a
+            href="rooms.html"
+            data-page="rooms"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-bed w-10"></i>
+            <span class="text-xl font-semibold">Rooms</span>
+          </a>
+          <a
+            href="bookings.html"
+            data-page="bookings"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-calendar-alt w-10"></i>
+            <span class="text-xl font-semibold">Bookings</span>
+          </a>
+          <a
+            href="guests.html"
+            data-page="guests"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-users w-10"></i>
+            <span class="text-xl font-semibold">Guests</span>
+          </a>
+          <a
+            href="reports.html"
+            data-page="reports"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-chart-bar w-10"></i>
+            <span class="text-xl font-semibold">Reports</span>
+          </a>
+          <a
+            href="settings.html"
+            data-page="settings"
+            class="sidebar-link flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            <i class="fas fa-cog w-10"></i>
+            <span class="text-xl font-semibold">Settings</span>
+          </a>
+        </nav>
+      </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 w-full overflow-x-hidden overflow-y-auto">
+            <!-- Top Navigation -->
+            <nav class="bg-white fixed w-[79.2%] rounded-md shadow-lg top-3 right-[40px] dark:bg-gray-800 shadow-sm">
+                <div class="px-6 py-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <button class="text-gray-500 focus:outline-none lg:hidden" id="sidebarToggle">
+                                <i class="fas fa-bars"></i>
+                            </button>
+                            <h2 class="text-xl font-semibold text-gray-700 dark:text-gray-200">Reports & Analytics</h2>
+                        </div>
+                        <div class="flex items-center">
+                            <button class="flex mx-4 text-gray-600 focus:outline-none" id="themeToggle">
+                                <i class="fas fa-moon"></i>
+                            </button>
+                            <button class="px-4 py-2 bg-primary text-white rounded-md hover:bg-secondary transition">
+                                <i class="fas fa-download mr-2"></i>Export Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Reports Content -->
+            <div class="p-6 mt-16">
+                <!-- Date Range Filter -->
+                <div class="mb-6 flex flex-wrap gap-4">
+                    <select class="form-select  border-1 dark:border-gray-600 dark:bg-[#1f2937] dark:text-gray-300 w-32 p-2 sm:w-64 rounded-md pl-10 pr-4 outline-none font-[8px]">
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="year">This Year</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-primary bg-opacity-10 text-primary">
+                                <i class="fas fa-dollar-sign text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Total Revenue</p>
+                                <p class="text-2xl font-semibold text-gray-900 dark:text-gray-200">$24,500</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-green-500 bg-opacity-10 text-green-500">
+                                <i class="fas fa-bed text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Occupancy Rate</p>
+                                <p class="text-2xl font-semibold text-gray-900 dark:text-gray-200">85%</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-blue-500 bg-opacity-10 text-blue-500">
+                                <i class="fas fa-users text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Total Guests</p>
+                                <p class="text-2xl font-semibold text-gray-900 dark:text-gray-200">1,234</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-purple-500 bg-opacity-10 text-purple-500">
+                                <i class="fas fa-star text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Average Rating</p>
+                                <p class="text-2xl font-semibold text-gray-900 dark:text-gray-200">4.8</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Revenue Chart -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-200 mb-4">Revenue Overview</h3>
+                        <canvas id="revenueChart" height="300"></canvas>
+                    </div>
+
+                    <!-- Occupancy Chart -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-200 mb-4">Room Occupancy</h3>
+                        <canvas id="occupancyChart" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Toggle sidebar on mobile
+       
+      document.addEventListener("DOMContentLoaded", function () {
+        const sidebarToggle = document.querySelector("#sidebarToggle");
+        const sidebar = document.querySelector(".sidebar");
+        const sidebarLinks = document.querySelectorAll(".sidebar-link");
+
+        // Toggle sidebar visibility on small screens
+        if (sidebarToggle) {
+          sidebarToggle.addEventListener("click", function () {
+            sidebar.classList.toggle("hidden");
+          });
+        }
+
+        // Highlight active sidebar link based on current page or localStorage
+        const currentPage = window.location.pathname.split("/").pop();
+        const savedPage = localStorage.getItem("activePage");
+
+        sidebarLinks.forEach((link) => {
+          const page = link.getAttribute("data-page") + ".html";
+
+          if (
+            page === currentPage ||
+            savedPage === link.getAttribute("data-page")
+          ) {
+            link.classList.add("bg-gray-100", "dark:bg-gray-700");
+          }
+
+          // Save clicked page to localStorage
+          link.addEventListener("click", function () {
+            localStorage.setItem("activePage", this.getAttribute("data-page"));
+          });
+        });
+
+        // User menu toggle
+        const userMenuButton = document.getElementById("userMenuButton");
+        const userMenu = document.getElementById("userMenu");
+        userMenuButton?.addEventListener("click", function () {
+          userMenu.classList.toggle("hidden");
+        });
+
+        // Theme toggle
+        const themeToggle = document.getElementById("themeToggle");
+        themeToggle?.addEventListener("click", function () {
+          document.documentElement.classList.toggle("dark");
+        });
+      });
+   
+
+        // Revenue Chart
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Revenue',
+                    data: [12000, 19000, 15000, 25000, 22000, 30000],
+                    borderColor: '#4f46e5',
+                    tension: 0.4,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Occupancy Chart
+        const occupancyCtx = document.getElementById('occupancyChart').getContext('2d');
+        new Chart(occupancyCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Deluxe', 'Executive', 'Standard', 'Suite'],
+                datasets: [{
+                    label: 'Occupancy Rate',
+                    data: [90, 85, 75, 95],
+                    backgroundColor: '#6366f1'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html> 

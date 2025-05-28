@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation - Luxury Hotel</title>
+    <!-- Materialize CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .nav-wrapper {
+            background-color: transparent;
+            box-shadow: none;
+            transition: all 0.3s ease;
+        }
+        .nav-wrapper.scrolled {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .nav-wrapper.scrolled a {
+            color: #2196F3 !important;
+        }
+        .brand-logo {
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #2196F3;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .dropdown-content {
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .dropdown-content li > a {
+            color: #333;
+            transition: all 0.3s ease;
+        }
+        .dropdown-content li > a:hover {
+            background-color: #f5f5f5;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+        }
+        .user-profile img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .notification-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #f44336;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-wrapper">
+        <div class="container">
+            <a href="#" class="brand-logo">Luxury Hotel</a>
+            <a href="#" data-target="mobile-nav" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+            <ul class="right hide-on-med-and-down">
+                <li><a href="#" class="nav-link">Home</a></li>
+                <li><a href="#" class="nav-link">Rooms</a></li>
+                <li><a href="#" class="nav-link">Services</a></li>
+                <li><a href="#" class="nav-link">About</a></li>
+                <li><a href="#" class="nav-link">Contact</a></li>
+                <li>
+                    <a class="dropdown-trigger" href="#!" data-target="notifications">
+                        <i class="material-icons">notifications</i>
+                        <span class="notification-badge">3</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-trigger" href="#!" data-target="user-dropdown">
+                        <div class="user-profile">
+                            <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="User">
+                            <span>John Doe</span>
+                            <i class="material-icons right">arrow_drop_down</i>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <ul class="sidenav" id="mobile-nav">
+        <li>
+            <div class="user-view">
+                <div class="background">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80">
+                </div>
+                <a href="#user"><img class="circle" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"></a>
+                <a href="#name"><span class="white-text name">John Doe</span></a>
+                <a href="#email"><span class="white-text email">john@example.com</span></a>
+            </div>
+        </li>
+        <li><a href="#"><i class="material-icons">home</i>Home</a></li>
+        <li><a href="#"><i class="material-icons">bed</i>Rooms</a></li>
+        <li><a href="#"><i class="material-icons">room_service</i>Services</a></li>
+        <li><a href="#"><i class="material-icons">info</i>About</a></li>
+        <li><a href="#"><i class="material-icons">contact_mail</i>Contact</a></li>
+        <li><div class="divider"></div></li>
+        <li><a class="subheader">Account</a></li>
+        <li><a href="#"><i class="material-icons">person</i>Profile</a></li>
+        <li><a href="#"><i class="material-icons">settings</i>Settings</a></li>
+        <li><a href="#"><i class="material-icons">exit_to_app</i>Logout</a></li>
+    </ul>
+
+    <!-- Notifications Dropdown -->
+    <ul id="notifications" class="dropdown-content">
+        <li><a href="#!">New booking request</a></li>
+        <li><a href="#!">Room service completed</a></li>
+        <li><a href="#!">Payment received</a></li>
+        <li class="divider"></li>
+        <li><a href="#!">View all notifications</a></li>
+    </ul>
+
+    <!-- User Dropdown -->
+    <ul id="user-dropdown" class="dropdown-content">
+        <li><a href="#"><i class="material-icons">person</i>Profile</a></li>
+        <li><a href="#"><i class="material-icons">settings</i>Settings</a></li>
+        <li class="divider"></li>
+        <li><a href="#"><i class="material-icons">exit_to_app</i>Logout</a></li>
+    </ul>
+
+    <!-- Materialize JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize sidenav
+            var elems = document.querySelectorAll('.sidenav');
+            var instances = M.Sidenav.init(elems);
+            
+            // Initialize dropdowns
+            var dropdowns = document.querySelectorAll('.dropdown-trigger');
+            var instances = M.Dropdown.init(dropdowns, {
+                constrainWidth: false,
+                coverTrigger: false,
+                closeOnClick: false
+            });
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                var nav = document.querySelector('.nav-wrapper');
+                if (window.scrollY > 50) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html> 
